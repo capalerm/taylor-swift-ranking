@@ -1,0 +1,156 @@
+# Taylor Swift Song Ranker (React App)
+
+Below is the full project code ready to host on **GitHub Pages**. You can copy this into a new repository and deploy it directly.
+
+---
+
+## 🧱 Project Structure
+
+```
+taylor-swift-ranker/
+├── public/
+│   ├── covers/            # album cover images (optional)
+│   └── index.html
+├── src/
+│   ├── data/songs.js      # song data with album art + era info
+│   ├── components/
+│   │   └── SongCard.jsx
+│   └── App.jsx
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+├── index.css
+└── README.md
+```
+
+---
+
+## 📦 package.json
+
+```json
+{
+  "name": "taylor-swift-ranker",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1",
+    "tailwindcss": "^3.4.3",
+    "gh-pages": "^6.1.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "deploy": "gh-pages -d build",
+    "predeploy": "npm run build"
+  },
+  "homepage": "https://YOUR_GITHUB_USERNAME.github.io/taylor-swift-ranker"
+}
+```
+
+---
+
+## 🖼️ public/index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taylor Swift Song Ranker</title>
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+  </body>
+</html>
+```
+
+---
+
+## 🎨 tailwind.config.js
+
+```js
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+---
+
+## 📜 postcss.config.js
+
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
+
+---
+
+## 🧠 src/data/songs.js (Sample)
+
+```js
+export const SONGS = [
+  {
+    title: "Love Story",
+    album: "Fearless",
+    era: "fearless",
+    coverUrl: "/covers/fearless.jpg",
+    rating: 1200,
+  },
+  {
+    title: "Cruel Summer",
+    album: "Lover",
+    era: "lover",
+    coverUrl: "/covers/lover.jpg",
+    rating: 1200,
+  },
+  {
+    title: "Anti-Hero",
+    album: "Midnights",
+    era: "midnights",
+    coverUrl: "/covers/midnights.jpg",
+    rating: 1200,
+  },
+];
+
+export const ERA_COLORS = {
+  debut: "bg-green-200",
+  fearless: "bg-yellow-100",
+  speaknow: "bg-purple-200",
+  red: "bg-red-200",
+  1989: "bg-blue-100",
+  reputation: "bg-gray-400",
+  lover: "bg-pink-200",
+  folklore: "bg-neutral-200",
+  evermore: "bg-amber-200",
+  midnights: "bg-indigo-300",
+  showgirl: "bg-rose-200",
+};
+```
+
+---
+
+## 🎵 src/components/SongCard.jsx
+
+```jsx
+export default function SongCard({ song, onClick }) {
+  return (
+    <div
+      className={`rounded-2xl shadow-lg p-4 cursor-pointer ${song.era}`}
+      onClick={() => onClick(song)}
+    >
+      <img
+        src={song.coverUrl}
+        alt={song.title}
+        className="rounded-xl mb-3"
+```
